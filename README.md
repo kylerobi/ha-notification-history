@@ -43,6 +43,12 @@ in your Home Assistant config folder, then follow steps 2 (restart only) to 4.
 Recording starts when you add the integration. It can't recover notifications you
 dismissed before that.
 
+### Betas
+
+To try new versions early, open **Notification History** in the Marketplace and choose
+**Include pre-releases** from its menu. Betas can have bugs. Choose **Exclude pre-releases**
+to stop getting them.
+
 ## Dashboard card
 
 The card is available as soon as the integration is added, with no resource to set up:
