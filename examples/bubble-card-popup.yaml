@@ -1,0 +1,20 @@
+# Notification History pop-up for Bubble Card. Add it as a Manual card, then link a button to #Notifications.
+type: custom:bubble-card
+card_type: pop-up
+hash: '#Notifications'
+cards:
+  - type: heading
+    icon: mdi:bell-badge
+    heading: Notifications
+    heading_style: title
+    badges:
+      - type: entity
+        entity: sensor.active_notifications
+        name: Active
+        show_state: true
+        show_icon: false
+        state_content:
+          - name
+          - state
+  - type: custom:notification-history-card
+    transparent: true

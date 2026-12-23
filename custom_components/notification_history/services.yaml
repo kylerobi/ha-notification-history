@@ -1,0 +1,10 @@
+clear:
+  fields:
+    older_than_days:
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 3650
+          mode: box
+          unit_of_measurement: days

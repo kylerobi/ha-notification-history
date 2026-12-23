@@ -1,0 +1,21 @@
+{
+  "domain": "notification_history",
+  "name": "Notification History",
+  "after_dependencies": ["lovelace"],
+  "codeowners": ["@kylerobi"],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom",
+    "persistent_notification",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/kylerobi/ha-notification-history",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/kylerobi/ha-notification-history/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

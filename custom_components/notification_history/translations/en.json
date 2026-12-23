@@ -1,0 +1,57 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Notification History",
+        "description": "Records every persistent notification so you can read it after it's dismissed or Home Assistant restarts.",
+        "data": {
+          "retention_days": "Keep for (days)",
+          "max_entries": "Most notifications to keep",
+          "show_panel": "Show in the sidebar"
+        },
+        "data_description": {
+          "retention_days": "Older notifications are deleted. Use 0 to keep them forever.",
+          "max_entries": "The oldest are deleted first."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Notification History is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Notification History",
+        "data": {
+          "retention_days": "Keep for (days)",
+          "max_entries": "Most notifications to keep",
+          "show_panel": "Show in the sidebar"
+        },
+        "data_description": {
+          "retention_days": "Older notifications are deleted. Use 0 to keep them forever.",
+          "max_entries": "The oldest are deleted first."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active_notifications": {
+        "name": "Active notifications"
+      }
+    }
+  },
+  "services": {
+    "clear": {
+      "name": "Clear notification history",
+      "description": "Deletes recorded notifications. Ones that are still showing are kept.",
+      "fields": {
+        "older_than_days": {
+          "name": "Older than",
+          "description": "Only delete notifications older than this many days. 0 deletes all of them."
+        }
+      }
+    }
+  }
+}

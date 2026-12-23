@@ -1,0 +1,4 @@
+{
+  "entity": {"sensor": {"active_notifications": {"default": "mdi:bell-badge"}}},
+  "services": {"clear": {"service": "mdi:notification-clear-all"}}
+}
