@@ -21,13 +21,16 @@ Requires Home Assistant 2026.12 or newer.
 
 ## Install
 
-### With HACS
+### From the Marketplace
 
-[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=kylerobi&repository=ha-notification-history&category=integration)
+HACS is built into Home Assistant as the **Marketplace** since 2026.11.
 
-1. Select the button above, or in HACS open the three-dot menu > **Custom repositories**
-   and add `https://github.com/kylerobi/ha-notification-history` with the type **Integration**.
-2. Download **Notification History**, then restart Home Assistant.
+[![Open this repository in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=kylerobi&repository=ha-notification-history&category=integration)
+
+1. Select the button above, or open the **Marketplace**, choose **Custom repositories** from its
+   menu, and add `https://github.com/kylerobi/ha-notification-history` as an **Integration**.
+   Home Assistant asks you to connect GitHub first if you haven't already.
+2. Install **Notification History**, then restart Home Assistant.
 3. Add the integration:
 
    [![Add the integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=notification_history)
