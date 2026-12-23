@@ -3,7 +3,7 @@
 from typing import Final
 
 DOMAIN: Final = "notification_history"
-VERSION: Final = "0.1.0"
+VERSION: Final = "0.1.1b5"
 
 CONF_RETENTION_DAYS: Final = "retention_days"
 CONF_MAX_ENTRIES: Final = "max_entries"
