@@ -3,6 +3,9 @@
 Home Assistant forgets a persistent notification as soon as you dismiss it or
 restart. Notification History records them all, so you can go back and read them.
 
+> **Beta:** this is an early version, so expect changes and the occasional bug. Please
+> [report problems](https://github.com/kylerobi/ha-notification-history/issues).
+
 <p>
   <img src="images/phone.png" alt="The history page on a phone" width="300">
 </p>
