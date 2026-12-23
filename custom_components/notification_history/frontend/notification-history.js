@@ -7,7 +7,7 @@ const REASONS = {
 };
 
 const STYLE = `
-  :host { display: block; color: var(--primary-text-color); }
+  :host { display: block; container-type: inline-size; color: var(--primary-text-color); }
   * { box-sizing: border-box; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   button:focus-visible, input:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
@@ -21,7 +21,11 @@ const STYLE = `
   ha-icon { --mdc-icon-size: 20px; color: var(--secondary-text-color); flex: none; }
   .chip { min-height: 36px; padding: 0 14px; border-radius: 18px; background: var(--nh-fill); font-size: 14px; }
   .chip[aria-pressed="true"] { background: var(--primary-color); color: var(--text-primary-color, #fff); }
-  .clear { margin-left: auto; }
+  .bulk { display: flex; gap: 8px; margin-left: auto; }
+  @container (max-width: 440px) {
+    .tools, .bulk { gap: 6px; }
+    .tools .chip { padding: 0 9px; white-space: nowrap; }
+  }
   .danger { color: var(--error-color, #f44336); }
   .day { margin: 20px 4px 8px; font-size: 14px; font-weight: 500; color: var(--secondary-text-color); }
   .entry { border-radius: 18px; background: var(--nh-fill); margin-bottom: 8px; overflow: hidden; }
@@ -141,14 +145,19 @@ class NotificationHistoryList extends HTMLElement {
       chip._filter = value;
       return chip;
     });
-    this._clear = el("button", { className: "chip clear", textContent: "Clear past" });
+    // No confirmation: dismissed notifications stay in the history
+    this._dismissAll = el("button", { className: "chip", textContent: "Dismiss all" });
+    this._dismissAll.addEventListener("click", () =>
+      this._hass.callService("persistent_notification", "dismiss_all", {}));
+    this._clear = el("button", { className: "chip", textContent: "Clear past" });
     this._clear.addEventListener("click", () => this._clearPast());
     this._list = el("div");
     this.shadowRoot.append(
       el("style", { textContent: STYLE }),
       el("div", { className: "tools" },
         el("label", { className: "search" }, icon("mdi:magnify"), this._input),
-        ...this._chips, this._clear),
+        ...this._chips,
+        el("div", { className: "bulk" }, this._dismissAll, this._clear)),
       this._list
     );
     this._updateChips();
@@ -186,7 +195,7 @@ class NotificationHistoryList extends HTMLElement {
   async _clearPast() {
     if (!this._confirming) {
       this._confirming = true;
-      this._clear.textContent = "Tap again to clear";
+      this._clear.textContent = "Tap again";
       this._clear.classList.add("danger");
       this._confirmTimer = setTimeout(() => this._resetClear(), 4000);
       return;
@@ -225,6 +234,7 @@ class NotificationHistoryList extends HTMLElement {
       return;
     }
     const { entries, matching, total, active } = this._data;
+    this._dismissAll.hidden = !active;
     this._clear.hidden = !this._hass.user?.is_admin || total === active;
     const nodes = [];
     let day;

@@ -14,6 +14,7 @@ restart. Notification History records them all, so you can go back and read them
 
 - A sidebar page with search and Active/Past filters
 - A dashboard card
+- **Dismiss all** clears every notification that's showing, and keeps them in the history
 - Shows when each notification was dismissed, replaced by an update, or cleared by a restart
 - Runs locally, with nothing sent anywhere
 
